@@ -1,0 +1,16 @@
+import { Head } from "../site";
+export const metadata = { title: "About | Super Care Solutions" };
+export default function About() {
+  return (<>
+    <Head title="Serving Blantyre since 2018">All your banks, close to home.</Head>
+    <section className="wrap block"><h2>Who we are</h2>
+      <p>Super Care Solutions is a registered agency banking business with shops in Chirimba and Ndirande. We help you deposit, withdraw and make payments such as school fees, without the trip to town.</p></section>
+    <section className="wrap block"><h2>Meet our founder</h2><h3>Suzgo Alpha Nkhoma (SAN)</h3><p>Founder and Managing Director</p>
+      <p>SAN brings over 20 years of experience from Malawi Telecommunications Limited in information technology, operations and digital transformation. He holds a BSc (Hons) in Business Information Technology with distinction.</p>
+      <p>He is also a leader in draughts and esports, including as President of the African Draughts Federation.</p></section>
+    <section className="wrap block"><h2>What we stand for</h2><div className="grid">
+      <div className="card"><h3>Service</h3><p>We put you first.</p></div>
+      <div className="card"><h3>Integrity</h3><p>We take care with your money.</p></div>
+      <div className="card"><h3>Community</h3><p>We are close to where you live.</p></div></div></section>
+  </>);
+}
