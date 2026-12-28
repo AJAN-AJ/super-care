@@ -11,7 +11,7 @@ export default function Layout({ children }) {
   return (
     <html lang="en"><body className={inter.className}>
       <header><div className="wrap nav"><Link href="/" className="brand">Super Care</Link>
-        <nav><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/contacts">Contacts</Link></nav></div></header>
+        <nav><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/faq">FAQ</Link><Link href="/contacts">Contacts</Link></nav></div></header>
       <main>{children}</main>
       <footer><div className="wrap"><h2>Super Care Solutions</h2>
         <p>Agency banking close to home. Serving since 2018.</p>

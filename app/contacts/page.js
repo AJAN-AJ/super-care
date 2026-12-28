@@ -1,4 +1,5 @@
 import { Head, Branches, phone, email, hours, wa } from "../site";
+import "../upgrade.css";
 export const metadata = { title: "Contacts | Super Care Solutions" };
 export default function Contacts() {
   return (<>
