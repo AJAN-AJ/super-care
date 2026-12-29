@@ -1,24 +1,29 @@
 import Link from "next/link";
-import { banks, booking, hours, wa, Branches } from "./site";
+import { banks, booking, hours, Branches } from "./site";
 import "./upgrade.css";
-const quick = [["↑","Withdraw"],["↓","Deposit"],["✓","School fees"],["≡","Pay bills"]];
+const steps = [["Message us","Send your bank, amount and time on WhatsApp."],["We confirm","Wait for our reply before you travel."],["Get served","Visit the shop and transact."]];
 export default function Home() {
   return (<>
-    <section className="hero big"><div className="wrap split">
-      <div><h1>All your banks. <em>One shop.</em> Near you.</h1>
+    <section className="hero"><div className="wrap split">
+      <div><div className="bars" aria-hidden="true"><i /><i /><i /></div>
+        <h1>All your banks. <em>One shop.</em> Near you.</h1>
         <p>Withdraw, deposit and pay school fees in Chirimba and Ndirande. {hours}.</p>
-        <a className="btn" href={booking}>Book on WhatsApp</a></div>
-      <div className="glass"><p>Planning a large transaction?</p><b>Tell us first, so we can prepare.</b></div>
+        <div className="btns"><a className="btn" href={booking}>Book on WhatsApp</a><Link className="btn alt" href="/services">Our services</Link></div></div>
+      <div className="shot"><img src="/gallery/shop-front.webp" alt="Super Care shop in Chirimba" />
+        <span className="chip a">{banks.length} banks and wallets</span><span className="chip b">Serving since 2018</span></div>
     </div></section>
     <div className="marquee" aria-label={"We serve " + banks.join(", ")}><div aria-hidden="true">
       {[...banks, ...banks].map((b, i) => <span key={i}>{b}</span>)}</div></div>
-    <section className="wrap block"><h2>What you can do</h2><div className="grid">
-      {quick.map(([i, t]) => <Link href="/services" className="card" key={t}><span className="icon">{i}</span><h3>{t}</h3></Link>)}</div></section>
-    <section className="wrap block"><h2>How booking works</h2>
-      <ol><li>Send us your bank, amount and time on WhatsApp.</li><li>Wait for us to confirm.</li><li>Visit the shop and transact.</li></ol>
+    <section className="wrap block"><h2>What we do</h2><div className="bento">
+      <Link href="/services" className="card big"><h3>Withdraw and deposit</h3><p>Your bank or mobile wallet, close to home.</p></Link>
+      <Link href="/services" className="card"><span className="icon">✓</span><h3>School fees</h3></Link>
+      <Link href="/services" className="card"><span className="icon">≡</span><h3>Bills</h3></Link>
+      <Link href="/services" className="card wide"><span className="icon">→</span><h3>Mukuru, airtime, SIM and TV</h3></Link></div></section>
+    <section className="wrap block"><h2>How booking works</h2><div className="steps">
+      {steps.map(([t, d], i) => <div className="card" key={t}><b>{i + 1}</b><h3>{t}</h3><p>{d}</p></div>)}</div>
       <p>Services are subject to availability of funds.</p></section>
-    <section className="wrap block"><h2>Withdrawal charges</h2><p>Our online fee calculator is coming soon.</p>
-      <a href={wa("Hello, what is the withdrawal charge for (bank and amount)?")}>Ask about a charge</a></section>
+    <section className="wrap block band"><img src="/gallery/entrance.webp" alt="Entrance of our shop" loading="lazy" />
+      <div><h2>Planning a large amount?</h2><p>Tell us first, so we can prepare.</p><a className="btn" href={booking}>Book ahead</a></div></section>
     <section className="wrap block"><h2>Visit us</h2><Branches /></section>
   </>);
 }

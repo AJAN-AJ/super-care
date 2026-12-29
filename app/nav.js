@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { phone, booking } from "./site";
 import "./nav.css";
+import NewsAlert from "./news-alert";
 const links = [["/","Home"],["/services","Services"],["/about","About"],["/gallery","Gallery"],["/news","News"],["/reviews","Feedback"],["/faq","FAQ"],["/contacts","Contacts"]];
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -35,6 +36,7 @@ export default function Nav() {
         <img src="/logo.png" alt="" width={40} height={40} />Super Care
       </Link>
       <nav className="desk">{items}</nav>
+      <a className="cta" href={booking}>WhatsApp</a>
       <button className="burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><i /><i /><i /></button>
     </div></header>
     <div className={open ? "shade open" : "shade"} onClick={() => setOpen(false)} />
@@ -42,6 +44,7 @@ export default function Nav() {
       <button aria-label="Close menu" onClick={() => setOpen(false)}>✕</button>
       {items}
     </nav>
+    <NewsAlert />
     <div className="dock"><a href={booking}>WhatsApp</a><a href={"tel:" + phone.replaceAll(" ", "")}>Call</a></div>
   </>);
 }
