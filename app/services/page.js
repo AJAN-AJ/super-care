@@ -1,22 +1,22 @@
-import { Head, booking } from "../site";
+import Link from "next/link";
+import { Head, banks, wa } from "../site";
 import "../upgrade.css";
-const services = [
-  ["↑","Withdraw cash","Take cash from your bank or mobile wallet."],
-  ["↓","Deposit","Put money into your account or wallet."],
-  ["✓","School fees","Pay fees without travelling to town."],
-  ["≡","Bill payments","Ask us which bills we can take."],
-  ["→","Mukuru","Money transfer services at our shops."],
-  ["☎","Airtime","Top up your phone."],
-  ["▣","SIM cards","Get a SIM card at our shops."],
-  ["▶","TV subscriptions","Pay for your TV subscription."],
+import "../pages.css";
+const groups = [
+  ["Banking", "Your bank account, close to home.", "/img/card.webp", [["↑","Withdraw cash"],["↓","Deposit"],["✓","School fees"]]],
+  ["Mobile money and transfers", "Airtel Money, TNM Mpamba and Mukuru.", "/img/friends.webp", [["→","Send and receive"],["↕","Cash in and cash out"],["✈","Mukuru transfers"]]],
+  ["Everyday services", "Small errands in one stop.", "/img/couple.webp", [["≡","Bill payments"],["☎","Airtime"],["▣","SIM cards"],["▶","TV subscriptions"]]],
 ];
 export const metadata = { title: "Services | Super Care Solutions" };
 export default function Services() {
   return (<>
     <Head title="Our services">Everyday banking and mobile money, close to home.</Head>
-    <section className="wrap block"><div className="grid">
-      {services.map(([i, t, d]) => <div className="card" key={t}><span className="icon">{i}</span><h3>{t}</h3><p>{d}</p></div>)}</div></section>
-    <section className="wrap block band"><img src="/gallery/agent-sign.webp" alt="Our agent signs" loading="lazy" style={{ maxWidth: 320 }} />
-      <div><h2>Need help?</h2><p>Services are subject to availability of funds.</p><a className="btn" href={booking}>Chat on WhatsApp</a></div></section>
+    {groups.map(([title, text, img, items], n) => (
+      <section className={n % 2 ? "wrap block row flip" : "wrap block row"} key={title}>
+        <img src={img} alt="" loading="lazy" />
+        <div><span className="eyebrow">0{n + 1}</span><h2>{title}</h2><p>{text}</p>
+          <ul className="list">{items.map(([i, s]) => <li key={s}><a href={wa(`Hello, I'd like to ask about: ${s}`)}><b>{i}</b>{s}<em>→</em></a></li>)}</ul></div>
+      </section>))}
+    <section className="wrap block"><p>We serve {banks.join(", ")}. Services are subject to availability of funds. <Link href="/fees">See withdrawal charges</Link></p></section>
   </>);
 }

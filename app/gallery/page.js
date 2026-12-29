@@ -1,20 +1,20 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Head } from "../site";
-import { demo } from "../demo";
 import "../upgrade.css";
+import "../pages.css";
 export const metadata = { title: "Gallery | Super Care Solutions" };
+const captions = { "shop-front": "Our main shop", "shop-road": "Find us from the road", "direction-signs": "Follow the signs", entrance: "Come on in", "agent-sign": "Authorised agent", ndirande: "Our Ndirande shop" };
 export default function Gallery() {
   const dir = path.join(process.cwd(), "public", "gallery");
-  const photos = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(webp|jpe?g|png)$/i.test(f)) : [];
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(webp|jpe?g|png)$/i.test(f)) : [];
+  const groups = [["Chirimba", files.filter((f) => !f.startsWith("ndirande"))], ["Ndirande", files.filter((f) => f.startsWith("ndirande"))]];
   return (<>
     <Head title="Gallery">Our shops and our people.</Head>
-    <section className="wrap block">
-      {photos.length === 0 && !demo && <p>Photos are coming soon.</p>}
-      <div className="team">
-        {photos.map((f) => <img key={f} src={"/gallery/" + encodeURIComponent(f)} alt="Super Care Solutions" loading="lazy" />)}
-        {photos.length === 0 && demo && [1, 2, 3, 4].map((n) => <div className="card" key={n} style={{ aspectRatio: "3/4" }}>Sample photo {n}</div>)}
-      </div>
-    </section>
+    {groups.filter(([, list]) => list.length).map(([name, list]) => (
+      <section className="wrap block" key={name}><h2>{name}</h2><div className="masonry">
+        {list.map((f) => { const c = captions[f.replace(/\.\w+$/, "")] || name; return (
+          <figure key={f}><img src={"/gallery/" + encodeURIComponent(f)} alt={c} loading="lazy" /><figcaption>{c}</figcaption></figure>); })}
+      </div></section>))}
   </>);
 }
