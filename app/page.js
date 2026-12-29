@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { banks, booking, hours, Branches } from "./site";
 import "./upgrade.css";
+import Calculator from "./fees/calculator";
 const steps = [["Message us","Send your bank, amount and time on WhatsApp."],["We confirm","Wait for our reply before you travel."],["Get served","Visit the shop and transact."]];
 export default function Home() {
   return (<>
@@ -14,6 +15,10 @@ export default function Home() {
     </div></section>
     <div className="marquee" aria-label={"We serve " + banks.join(", ")}><div aria-hidden="true">
       {[...banks, ...banks].map((b, i) => <span key={i}>{b}</span>)}</div></div>
+    <section className="wrap block split"><div>
+      <h2>Want to know the charge? <span className="point">Check it here</span></h2>
+      <p>Pick your bank, type the amount and see what you will pay.</p>
+      <img className="side" src="/img/couple.webp" alt="A couple checking something on a laptop" loading="lazy" /></div><Calculator /></section>
     <section className="wrap block"><h2>What we do</h2><div className="bento">
       <Link href="/services" className="card big"><h3>Withdraw and deposit</h3><p>Your bank or mobile wallet, close to home.</p></Link>
       <Link href="/services" className="card"><span className="icon">✓</span><h3>School fees</h3></Link>
@@ -22,7 +27,7 @@ export default function Home() {
     <section className="wrap block"><h2>How booking works</h2><div className="steps">
       {steps.map(([t, d], i) => <div className="card" key={t}><b>{i + 1}</b><h3>{t}</h3><p>{d}</p></div>)}</div>
       <p>Services are subject to availability of funds.</p></section>
-    <section className="wrap block band"><img src="/gallery/entrance.webp" alt="Entrance of our shop" loading="lazy" />
+    <section className="wrap block band"><img src="/img/friends.webp" alt="Friends looking at a phone" loading="lazy" />
       <div><h2>Planning a large amount?</h2><p>Tell us first, so we can prepare.</p><a className="btn" href={booking}>Book ahead</a></div></section>
     <section className="wrap block"><h2>Visit us</h2><Branches /></section>
   </>);

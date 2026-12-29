@@ -1,4 +1,5 @@
 import "./theme.css";
+import "./extra.css";
 export const phone = "+265 888 350 010";
 export const email = "sucaso18@gmail.com";
 export const hours = "Monday to Saturday, 7:30 AM to 5:00 PM";
@@ -9,9 +10,9 @@ export const branches = [
   { name: "Chirimba (main branch)", place: "Furniture, Blantyre", map: "https://maps.app.goo.gl/7hpZagMdrkAErzMh8", photo: "shop-front" },
   { name: "Ndirande", place: "Market, Blantyre", map: "https://maps.app.goo.gl/m646MZXVvdNEPruu6" },
 ];
-const heads = { "Our services": "entrance", "Talk to us": "direction-signs", "Gallery": "shop-road" };
+const heads = { "Our services": "/img/card", "Talk to us": "/gallery/direction-signs", "Gallery": "/gallery/shop-road", "Your feedback": "/img/celebrate" };
 export const Head = ({ title, children }) => (
-  <section className="hero photo-hero" style={{ "--bg": `url(/gallery/${heads[title] || "shop-front"}.webp)` }}>
+  <section className="hero photo-hero" style={{ "--bg": `url(${heads[title] || "/gallery/shop-front"}.webp)` }}>
     <div className="wrap"><h1>{title}</h1><p>{children}</p></div></section>
 );
 export const Branches = () => (

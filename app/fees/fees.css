@@ -1,0 +1,7 @@
+.calc{background:#fff;color:#0b1a44;border-radius:24px;padding:22px;box-shadow:0 20px 50px #0b1a4426;display:grid;gap:12px;max-width:520px;margin:auto;width:100%}
+.calc label{display:grid;gap:4px;font-weight:600}
+.calc select,.calc input{height:50px;border:1px solid #c9d2e8;border-radius:12px;padding:0 12px;font:inherit;background:#fff;color:inherit}
+.calc output{display:block;background:linear-gradient(120deg,#3b4d80,#0b1a44);color:#fff;border-radius:16px;padding:18px;font-size:2.2rem;font-weight:800;text-align:center}
+.calc .btn{text-align:center}
+.calc table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}
+.calc td,.calc th{text-align:left;padding:8px 4px;border-bottom:1px solid #e3e8f4}

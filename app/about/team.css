@@ -1,0 +1,16 @@
+.founder{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+.frame{position:relative;background:#e8ecf7;border-radius:24px;overflow:hidden;aspect-ratio:4/5}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.frame:hover img,.member:hover img{transform:scale(1.06)}
+.role{position:absolute;top:14px;left:14px;z-index:1;background:#fff;color:#0b1a44;border-radius:10px;padding:6px 12px;font-weight:600;font-size:.85rem}
+.initial{display:grid;place-items:center;height:100%;font-size:3rem;font-weight:800;color:#3b4d80}
+.facts{list-style:none;padding:0}
+.facts li{padding:10px 0 10px 34px;position:relative;border-top:1px solid #dde3f0}
+.facts li::before{content:"✓";position:absolute;left:0;background:#0b1a44;color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.crew{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.member{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px #0b1a4414;transition:transform .3s}
+.member:hover{transform:translateY(-8px)}
+.member .frame{border-radius:0}
+.member:nth-child(2) .frame{background:#fdeadf}.member:nth-child(3) .frame{background:#e2f4e8}
+.member div.text{padding:16px 18px}
+@media (prefers-reduced-motion:reduce){.member,.frame img{transition:none}}
