@@ -31,7 +31,9 @@ export default function Nav() {
   ));
   return (<>
     <header className={hidden ? "top away" : "top"}><div className="wrap bar">
-      <Link href="/" className="logo">Super Care</Link>
+      <Link href="/" className="logo" style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <img src="/logo.png" alt="" width={40} height={40} />Super Care
+      </Link>
       <nav className="desk">{items}</nav>
       <button className="burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><i /><i /><i /></button>
     </div></header>
