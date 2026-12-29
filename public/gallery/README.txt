@@ -1,1 +1,1 @@
-Drop gallery photos here (.webp, .jpg or .png).
+Drop shop photos (.webp, .jpg or .png) in this folder.

@@ -1,3 +1,4 @@
+import Cta from "./cta";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -12,7 +13,7 @@ export default function Layout({ children }) {
   return (
     <html lang="en"><body className={inter.className}>
       <Nav />
-      <main>{children}</main>
+      <main>{children}<Cta /></main>
       <footer><div className="wrap"><h2>Super Care Solutions</h2>
         <p>Agency banking close to home. Serving since 2018.</p>
         <h3>Our shops</h3>{branches.map((b) => <p key={b.name}>{b.name}, {b.place}</p>)}

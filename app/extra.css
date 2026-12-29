@@ -5,3 +5,8 @@
 article.card img{aspect-ratio:16/9;object-fit:cover;margin-bottom:12px}
 @keyframes nudge{to{transform:translate(8px,4px)}}
 @media (prefers-reduced-motion:reduce){.point::after{animation:none}}
+body .bento .big{display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;
+  background:linear-gradient(180deg,#0b1a4400 25%,#0b1a44f2 80%),url(/gallery/entrance.webp) center/cover}
+.bento .big h3{font-size:1.7rem;margin:0}
+.bento .big::after{content:"See services →";align-self:flex-start;margin-top:12px;
+  background:#ffb340;color:#0b1a44;border-radius:30px;padding:8px 16px;font-weight:700}

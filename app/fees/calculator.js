@@ -3,6 +3,7 @@ import { useState } from "react";
 import data from "./data.json";
 import { wa } from "../site";
 import "./fees.css";
+import "../pages.css";
 const mk = (n) => "MK " + n.toLocaleString("en-US");
 export default function Calculator() {
   const [bank, setBank] = useState("National Bank");
@@ -13,7 +14,7 @@ export default function Calculator() {
   return (
     <div className="calc">
       <h2>Check a withdrawal charge</h2>
-      <label>Bank<select value={bank} onChange={(e) => setBank(e.target.value)}>{Object.keys(data).map((n) => <option key={n}>{n}</option>)}</select></label>
+      <div className="chips" role="group" aria-label="Choose a bank">{Object.keys(data).map((n) => <button key={n} type="button" aria-pressed={n === bank} onClick={() => setBank(n)}>{n}</button>)}</div>
       <label>Amount (MK)<input inputMode="numeric" value={amount} onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))} /></label>
       <output>{row && row[1] != null ? mk(row[1]) : "Ask us"}</output>
       <small>Confirm the charge at the shop before you transact.</small>
