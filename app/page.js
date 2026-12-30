@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { banks, booking, hours, Branches } from "./site";
 import "./upgrade.css";
+import "./bento.css";
 import Calculator from "./fees/calculator";
 const steps = [["Message us","Send your bank, amount and time on WhatsApp."],["We confirm","Wait for our reply before you travel."],["Get served","Visit the shop and transact."]];
 export default function Home() {
@@ -21,9 +22,9 @@ export default function Home() {
       <img className="side" src="/img/couple.webp" alt="A couple checking something on a laptop" loading="lazy" /></div><Calculator /></section>
     <section className="wrap block"><h2>What we do</h2><div className="bento">
       <Link href="/services" className="card big"><h3>Withdraw and deposit</h3><p>Your bank or mobile wallet, close to home.</p></Link>
-      <Link href="/services" className="card"><span className="icon">✓</span><h3>School fees</h3></Link>
-      <Link href="/services" className="card"><span className="icon">≡</span><h3>Bills</h3></Link>
-      <Link href="/services" className="card wide"><span className="icon">→</span><h3>Mukuru, airtime, SIM and TV</h3></Link></div></section>
+      <Link href="/services" className="card mini"><span className="icon g">✓</span><h3>School fees</h3><p>Pay without going to town.</p><em>→</em></Link>
+      <Link href="/services" className="card mini"><span className="icon o">≡</span><h3>Bills</h3><p>Settle bills in one stop.</p><em>→</em></Link>
+      <Link href="/services" className="card mini wide"><span className="icon r">→</span><h3>Money transfers and more</h3><p>Mukuru, airtime, SIM cards and TV.</p><em>→</em></Link></div></section>
     <section className="wrap block"><h2>How booking works</h2><div className="steps">
       {steps.map(([t, d], i) => <div className="card" key={t}><b>{i + 1}</b><h3>{t}</h3><p>{d}</p></div>)}</div>
       <p>Services are subject to availability of funds.</p></section>

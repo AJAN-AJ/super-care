@@ -1,0 +1,10 @@
+body .bento .big{display:flex;flex-direction:column;justify-content:flex-end;min-height:340px;background:linear-gradient(180deg,#0b1a4400 25%,#0b1a44f2 80%),url(/gallery/entrance.webp) center/cover}
+.bento .big h3{font-size:1.7rem;margin:0}
+.bento .big::after{content:"See services →";align-self:flex-start;margin-top:12px;background:#ffb340;color:#0b1a44;border-radius:30px;padding:8px 16px;font-weight:700}
+.bento .mini p{margin:4px 0;font-weight:400}
+.bento .mini em{display:inline-block;font-style:normal;font-size:1.4rem;transition:transform .25s}
+.bento .mini:hover em{transform:translateX(8px)}
+body .bento .icon.g{background:#1f9d4d;color:#fff}
+body .bento .icon.o{background:#ffb340;color:#0b1a44}
+body .bento .icon.r{background:#f4503f;color:#fff}
+@media (max-width:700px){body .bento{grid-template-columns:1fr 1fr}body .bento .big,body .bento .wide{grid-column:1/-1}body .bento .card{padding:16px}}
