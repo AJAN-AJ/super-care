@@ -2,6 +2,7 @@ import Link from "next/link";
 import { banks, booking, hours, Branches } from "./site";
 import "./upgrade.css";
 import "./bento.css";
+import Testimonials from "./testimonials";
 import Calculator from "./fees/calculator";
 const steps = [["Message us","Send your bank, amount and time on WhatsApp."],["We confirm","Wait for our reply before you travel."],["Get served","Visit the shop and transact."]];
 export default function Home() {
@@ -30,6 +31,7 @@ export default function Home() {
       <p>Services are subject to availability of funds.</p></section>
     <section className="wrap block band"><img src="/img/friends.webp" alt="Friends looking at a phone" loading="lazy" />
       <div><h2>Planning a large amount?</h2><p>Tell us first, so we can prepare.</p><a className="btn" href={booking}>Book ahead</a></div></section>
+    <Testimonials />
     <section className="wrap block"><h2>Visit us</h2><Branches /></section>
   </>);
 }
