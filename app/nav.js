@@ -33,7 +33,7 @@ export default function Nav() {
   return (<>
     <header className={hidden ? "top away" : "top"}><div className="wrap bar">
       <Link href="/" className="logo" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <img src="/logo.png" alt="" width={40} height={40} />Super Care
+        <img src="/logo.png" alt="" width={40} height={40} />Super Care Solutions
       </Link>
       <nav className="desk">{items}</nav>
       <a className="cta" href={booking}>WhatsApp</a>
